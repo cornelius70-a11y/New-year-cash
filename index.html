@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewYear Cash 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #101010;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  color: #e8c45a;
+  border-bottom: 1px solid #604d23;
+  font-weight: bold;
+  font-size: 21px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+h2 {
+  color: #e8c45a;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #ccc;
+  line-height: 1.6;
+  text-align: center;
+}
+
+label {
+  display: block;
+  margin: 14px 0 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #555;
+  background: #242424;
+  color: white;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 18px;
+  background: #e8c45a;
+  color: #171717;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #333;
+  color: white;
+  border: 1px solid #777;
+}
+
+.card {
+  background: #1d1d1d;
+  border: 1px solid #80652b;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 15px 0;
+  text-align: center;
+}
+
+.amount {
+  font-size: 30px;
+  color: #e8c45a;
+  margin: 12px;
+}
+
+.status {
+  color: #e8c45a;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+nav button {
+  margin: 0;
+  font-size: 12px;
+  padding: 12px 5px;
+}
+
+.quote {
+  border-left: 3px solid #e8c45a;
+  padding: 15px;
+  margin-top: 20px;
+  background: #242424;
+  font-style: italic;
+}
+
+.small {
+  font-size: 12px;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎉 NEWYEAR CASH 2027</header>
+
+<div class="container">
+
+<!-- REGISTRATION -->
+<section id="register" class="page active">
+<h2>Create Account</h2>
+<p>Welcome! Register to explore our New Year promotion.</p>
+
+<form id="registrationForm">
+
+<label>Full Name</label>
+<input id="fullname" required placeholder="Your full name">
+
+<label>Email Address</label>
+<input id="email" type="email" required placeholder="Your email">
+
+<label>Phone Number</label>
+<input id="phone" type="tel" required placeholder="Your phone number">
+
+<label>Country</label>
+<select id="country" required>
+<option value="">Select country</option>
+<option value="KE">Kenya</option>
+<option value="GH">Ghana</option>
+<option value="ZA">South Africa</option>
+</select>
+
+<div id="currency" class="status">Select your country</div>
+
+<label>Password</label>
+<input id="password" type="password" minlength="8" required>
+
+<label>Confirm Password</label>
+<input id="confirm" type="password" minlength="8" required>
+
+<button type="submit">CONTINUE</button>
+</form>
+</section>
+
+<!-- OTP -->
+<section id="otp" class="page">
+<h2>Email Verification</h2>
+<p>Enter the six-digit OTP sent to your email.</p>
+
+<input id="otpCode" maxlength="6" inputmode="numeric"
+placeholder="Enter OTP">
+
+<button onclick="verifyOTP()">VERIFY EMAIL</button>
+<button class="secondary" onclick="showPage('register')">BACK</button>
+<p class="small">Email OTP sending will be connected through Supabase.</p>
+</section>
+
+<!-- WELCOME -->
+<section id="welcome" class="page">
+<h2>🎆 HAPPY NEW YEAR 2027!</h2>
+<p>Welcome aboard!</p>
+
+<div class="quote">
+"May this New Year bring you endless opportunities,
+greater success, happiness and beautiful moments.
+Believe in yourself, dream big and make every day count!"
+</div>
+
+<button onclick="showPage('dashboard')">CONTINUE TO DASHBOARD</button>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<h2>🎁 My Gift Dashboard</h2>
+<p id="customerName">Welcome!</p>
+<p id="customerCurrency"></p>
+
+<div id="gifts"></div>
+
+<button class="secondary" onclick="showPage('profile')">
+MY PROFILE
+</button>
+
+<button class="secondary" onclick="showPage('history')">
+PAYMENT & PAYOUT HISTORY
+</button>
+</section>
+
+<!-- GIFT DETAILS -->
+<section id="gift" class="page">
+<h2>Gift Details</h2>
+<div class="card">
+<div id="giftAmount" class="amount"></div>
+<p id="giftFee"></p>
+<p id="giftDescription"></p>
+<button onclick="claimGift()">CLAIM GIFT</button>
+<div id="unlockArea"></div>
+</div>
+<button class="secondary" onclick="showPage('dashboard')">BACK TO GIFTS</button>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment" class="page">
+<h2>Payment Details</h2>
+<p id="paymentAmount"></p>
+<p>Payment gateway: Paystack</p>
+<p>Payment method availability depends on your country and merchant configuration.</p>
+<p class="small">Live payment integration will be connected securely through the backend.</p>
+<button onclick="showPage('dashboard')">BACK TO DASHBOARD</button>
+</section>
+
+<!-- PAYOUT -->
+<section id="payout" class="page">
+<h2>Payout Status</h2>
+<div class="card">
+<div class="amount">Processing</div>
+<p>Your payout request status will appear here after an actual transfer is submitted and confirmed.</p>
+<div id="payoutStatus" class="status">Awaiting eligibility review</div>
+</div>
+<button onclick="showPage('history')">VIEW HISTORY</button>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+<h2>My Profile</h2>
+<div class="card" id="profileDetails"></div>
+<button onclick="showPage('dashboard')">BACK</button>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+<h2>Transaction History</h2>
+<div class="card" id="historyDetails">
+<p>No verified transactions yet.</p>
+</div>
+<button onclick="showPage('dashboard')">BACK</button>
+</section>
+
+</div>
+
+<script>
+const currencies = {
+ KE: {symbol:"KSh",name:"Kenyan Shilling"},
+ GH: {symbol:"GH₵",name:"Ghanaian Cedi"},
+ ZA: {symbol:"R",name:"South African Rand"}
+};
+
+const giftData = {
+ KE: [
+  [500,50],[700,90],[900,110],
+  [1110,130],[1200,250],[2000,300]
+ ],
+ GH: [
+  [500,50],[700,90],[900,110],
+  [1110,130],[1200,250],[2000,300]
+ ],
+ ZA: [
+  [500,50],[700,90],[900,110],
+  [1110,130],[1200,250],[2000,300]
+ ]
+};
+
+let customer = {};
+let selectedGift = null;
+let claimed = false;
+
+function showPage(id) {
+ document.querySelectorAll(".page").forEach(p =>
+  p.classList.remove("active")
+ );
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
+document.getElementById("country").addEventListener("change", e => {
+ const c = currencies[e.target.value];
+ document.getElementById("currency").textContent =
+ c ? c.symbol + " - " + c.name : "Select your country";
+});
+
+document.getElementById("registrationForm").addEventListener("submit", e => {
+ e.preventDefault();
+
+ const password = document.getElementById("password").value;
+ const confirm = document.getElementById("confirm").value;
+
+ if(password !== confirm) {
+  alert("Passwords do not match.");
+  return;
+ }
+
+ customer = {
+  name: document.getElementById("fullname").value,
+  email: document.getElementById("email").value,
+  phone: document.getElementById("phone").value,
+  country: document.getElementById("country").value
+ };
+
+ alert("Registration form completed. Real email verification will be connected through Supabase.");
+ showPage("otp");
+});
+
+function verifyOTP() {
+ alert("OTP verification is not connected yet. We will connect real Supabase email OTP before launch.");
+}
+
+function openGift(index) {
+ selectedGift = index;
+ claimed = false;
+
+ const [amount,fee] = giftData[customer.country][index];
+ const symbol = currencies[customer.country].symbol;
+
+ document.getElementById("giftAmount").textContent =
+ symbol + " " + amount.toLocaleString();
+
+ document.getElementById("giftFee").textContent =
+ "Listed fee: " + symbol + " " + fee;
+
+ document.getElementById("giftDescription").textContent =
+ "Review the published promotion terms and eligibility.";
+
+ document.getElementById("unlockArea").innerHTML = "";
+
+ showPage("gift");
+}
+
+function claimGift() {
+ claimed = true;
+
+ document.getElementById("unlockArea").innerHTML =
+ '<button onclick="unlockGift()">UNLOCK GIFT</button>' +
+ '<p class="small">Unlock is subject to verified terms and eligibility.</p>';
+}
+
+function unlockGift() {
+ const [amount,fee] = giftData[customer.country][selectedGift];
+
+ document.getElementById("paymentAmount").textContent =
+ "Fee to review: " + currencies[customer.country].symbol + " " + fee;
+
+ showPage("payment");
+}
+
+document.getElementById("country").addEventListener("change", renderGifts);
+
+function renderGifts() {
+ const country = customer.country;
+ if(!country) return;
+
+ const symbol = currencies[country].symbol;
+
+ document.getElementById("customerCurrency").textContent =
+ "Currency: " + symbol;
+
+ document.getElementById("gifts").innerHTML = "";
+
+ giftData[country].forEach((gift,index) => {
+  const [amount,fee] = gift;
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML =
+   '<div class="amount">' + symbol + ' ' + amount.toLocaleString() + '</div>' +
+   '<p>Proposed fee: ' + symbol + ' ' + fee + '</p>' +
+   '<button>VIEW GIFT</button>';
+
+  card.querySelector("button").onclick = () => openGift(index);
+  document.getElementById("gifts").appendChild(card);
+ });
+}
+
+function renderCustomer() {
+ document.getElementById("customerName").textContent =
+ "Welcome, " + customer.name;
+
+ document.getElementById("profileDetails").textContent =
+ customer.name + " | " + customer.email + " | " +
+ customer.phone + " | " + customer.country;
+
+ renderGifts();
+}
+</script>
+
+</body>
+</html>
