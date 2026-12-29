@@ -272,6 +272,19 @@ PAYMENT & PAYOUT HISTORY
 </div>
 
 <script>
+  
+const SUPABASE_URL = "https://tujrklewijvpcfnlhkbv.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_UWH1KVB0Kxxu727W7d-FHA_0tS6N0ZX";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("Supabase client initialized");
+  
 const currencies = {
  KE: {symbol:"KSh",name:"Kenyan Shilling"},
  GH: {symbol:"GH₵",name:"Ghanaian Cedi"},
