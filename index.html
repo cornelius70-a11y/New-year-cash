@@ -410,7 +410,39 @@ function renderCustomer() {
  customer.phone + " | " + customer.country;
 
  renderGifts();
+
+const countrySettings = {
+  Kenya: {
+    currency: "KSh",
+    gifts: []
+  },
+  Ghana: {
+    currency: "GH₵",
+    gifts: [
+      { amount: 500, fee: 50 },
+      { amount: 700, fee: 90 },
+      { amount: 900, fee: 110 },
+      { amount: 1110, fee: 130 },
+      { amount: 1200, fee: 250 },
+      { amount: 2000, fee: 300 }
+    ]
+  },
+  "South Africa": {
+    currency: "R",
+    gifts: []
+  }
+};
+
+function getCountryCurrency(country) {
+  return countrySettings[country]?.currency || "";
 }
+
+function getCountryGifts(country) {
+  return countrySettings[country]?.gifts || [];
+}
+
+console.log("NewYear Cash country settings loaded");
+
 </script>
 
 </body>
