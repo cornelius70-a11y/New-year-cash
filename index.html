@@ -336,28 +336,64 @@ document.getElementById("country").addEventListener("change", e => {
  document.getElementById("currency").textContent =
  c ? c.symbol + " - " + c.name : "Select your country";
 });
+  
+document.getElementById("registrationForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-document.getElementById("registrationForm").addEventListener("submit", e => {
- e.preventDefault();
+  const button = e.target.querySelector('button[type="submit"]');
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
 
- const password = document.getElementById("password").value;
- const confirm = document.getElementById("confirm").value;
+  if (password !== confirm) {
+    alert("Passwords do not match.");
+    return;
+  }
 
- if(password !== confirm) {
-  alert("Passwords do not match.");
-  return;
- }
+  customer = {
+    name: document.getElementById("fullname").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    country: document.getElementById("country").value
+  };
 
- customer = {
-  name: document.getElementById("fullname").value,
-  email: document.getElementById("email").value,
-  phone: document.getElementById("phone").value,
-  country: document.getElementById("country").value
- };
+  button.disabled = true;
+  button.textContent = "PLEASE WAIT...";
 
- alert("Registration form completed. Real email verification will be connected through Supabase.");
- showPage("otp");
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: customer.email,
+      password: password,
+      options: {
+        emailRedirectTo: "https://new-year-cash.vercel.app",
+        data: {
+          full_name: customer.name,
+          phone: customer.phone,
+          country: customer.country
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    document.getElementById("otp").innerHTML = `
+      <h2>Check Your Email</h2>
+      <p>We have sent a confirmation link to:</p>
+      <p><strong>${customer.email}</strong></p>
+      <p>Open the email and click the confirmation link to activate your account.</p>
+      <p class="small">Check your spam folder if you cannot find the email.</p>
+      <button onclick="showPage('register')">BACK TO REGISTRATION</button>
+    `;
+
+    showPage("otp");
+
+  } catch (error) {
+    alert("Registration error: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "CONTINUE";
+  }
 });
+
 
 function verifyOTP() {
  alert("OTP verification is not connected yet. We will connect real Supabase email OTP before launch.");
@@ -441,6 +477,24 @@ function renderCustomer() {
 
   renderGifts();
 }
+  
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session?.user?.email_confirmed_at) {
+    const user = session.user;
+    const details = user.user_metadata || {};
+
+    customer = {
+      name: details.full_name || user.email,
+      email: user.email,
+      phone: details.phone || "",
+      country: details.country || ""
+    };
+
+    renderCustomer();
+    showPage("welcome");
+  }
+});
+  
 
 </script>
 
